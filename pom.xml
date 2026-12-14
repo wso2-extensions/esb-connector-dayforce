@@ -298,6 +298,25 @@
                     <workingDirectory>${basedir}/target</workingDirectory>
                     <skipTests>${skip-tests}</skipTests>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>unit-tests</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <argLine>-Xms256m -Xmx512m</argLine>
+                            <testFailureIgnore>false</testFailureIgnore>
+                            <suiteXmlFiles combine.self="override"/>
+                            <includes>
+                                <include>org/wso2/carbon/esb/mediator/**/*Test.java</include>
+                            </includes>
+                            <workingDirectory>${basedir}</workingDirectory>
+                            <skipTests>false</skipTests>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <artifactId>maven-dependency-plugin</artifactId>

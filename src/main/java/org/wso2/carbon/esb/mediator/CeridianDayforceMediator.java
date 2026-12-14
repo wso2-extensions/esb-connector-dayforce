@@ -24,25 +24,21 @@ import org.apache.synapse.mediators.AbstractMediator;
  * Method implementation.
  */
 public class CeridianDayforceMediator extends AbstractMediator {
-    private String uriPath;
-    private String clientNameSpaceKey;
-    private String serviceUri;
 
     @Override
     public boolean mediate(MessageContext synCtx) {
         try {
-            uriPath = synCtx.getProperty("uri.var.uriPath").toString();
-            clientNameSpaceKey = synCtx.getProperty("uri.var.clientNamespace").toString();
-            uriPath = uriPath + clientNameSpaceKey;
-            serviceUri = synCtx.getProperty("SERVICE_URI").toString() +
+            String registryPath = synCtx.getProperty("uri.var.registryPath").toString();
+            String clientNameSpaceKey = synCtx.getProperty("uri.var.clientNamespace").toString();
+            String serviceUri = synCtx.getProperty("SERVICE_URI").toString() +
                     clientNameSpaceKey.substring(clientNameSpaceKey.lastIndexOf("/"));
             if (serviceUri.startsWith("http://")) {
                 serviceUri = serviceUri.substring(7);
             } else if (serviceUri.startsWith("https://")) {
                 serviceUri = serviceUri.substring(8);
             }
-            synCtx.getConfiguration().getRegistry().newResource(uriPath, false);
-            synCtx.getConfiguration().getRegistry().updateResource(uriPath, serviceUri);
+            synCtx.getConfiguration().getRegistry().newResource(registryPath, false);
+            synCtx.getConfiguration().getRegistry().updateResource(registryPath, serviceUri);
             synCtx.setProperty("uri.var.clientNamespace", serviceUri);
         } catch (Exception e) {
             log.error(e.getMessage(), e);
