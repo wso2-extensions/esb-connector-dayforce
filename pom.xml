@@ -408,7 +408,7 @@
         <repository>
             <id>nexus-releases</id>
             <name>WSO2 Release Distribution Repository</name>
-            <url>https://maven.wso2.org/nexus/content/repositories/releases/</url>
+            <url>https://maven.choreolabs.com/nexus/repository/releases/</url>
         </repository>
     </distributionManagement>
 </project>
