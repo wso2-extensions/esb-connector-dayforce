@@ -15,7 +15,7 @@
     ],
     "releases": [
         {
-            "tagName": "v1.0.2",
+            "tagName": "v1.0.3",
             "products": [
                 "MI 4.4.0",
                 "MI 4.3.0",
